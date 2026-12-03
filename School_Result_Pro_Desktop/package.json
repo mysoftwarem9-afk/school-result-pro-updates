@@ -1,0 +1,61 @@
+{
+  "name": "school-result-pro",
+  "version": "0.5.2",
+  "description": "Offline school marks tabulation desktop application",
+  "main": "main.js",
+  "author": "School Result Pro",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist-win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "xlsx": "^0.18.5",
+    "electron-updater": "^6.6.2"
+  },
+  "build": {
+    "appId": "in.onlinesolution.schoolresultpro",
+    "productName": "School Result Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "package.json",
+      "update-config.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "School-Result-Pro-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "mysoftwarem9-afk",
+        "repo": "school-result-pro-updates",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
