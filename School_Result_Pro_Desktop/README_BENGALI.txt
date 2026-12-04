@@ -52,3 +52,10 @@ V0.5.1 MARKS VALIDATION FIX:
 - A is accepted as Absent.
 - Only invalid text or marks outside the component maximum are rejected.
 - Invalid cells are highlighted red; existing subject marks are not changed until validation passes.
+
+
+V0.5.3 VIDEO-BASED MARKS ENTRY FIX:
+- Marks entry accepts AB typed directly as an absent mark, in addition to A and blank.
+- AB is normalized and stored as A; totals/status continue to display AB in red.
+- Placeholder updated to Mark / A / AB.
+- Existing student, subject, exam and marks data structure is unchanged.
